@@ -1,0 +1,14 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# macOS
+.DS_Store
+
+# Source documents (copyright varies; see SOURCES.md)
+QALY docs/
+.Rproj.user
+.httr-oauth
+.quarto

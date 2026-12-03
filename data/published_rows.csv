@@ -1,0 +1,23 @@
+scenario,table,location,qalys,staff_cost_per_admission,icer_staff_only,icer_net_sickness,icer_net_sickness_readmission,icer_net_sickness_readmission_los,costing
+base,3,"Saville Table 3, p. 14",44483,197,2778,2739,2685,-4728,central
+discount_3pc,3,"Saville Table 3, p. 14",46183,197,2675,2638,2586,-4554,central
+discount_5pc,3,"Saville Table 3, p. 14",40097,197,3081,3038,2978,-5245,central
+over80_saved,3,"Saville Table 3, p. 14",22605,197,5466,5389,5283,-9304,central
+lcl_all_effects,3,"Saville Table 3, p. 14",39158,197,3155,3150,3203,-5041,central
+ucl_all_effects,3,"Saville Table 3, p. 14",49773,197,2482,2399,2261,-4503,central
+unit_costs_low,3,"Saville Table 3, p. 14",44483,181,2548,2513,2492,-4317,low
+unit_costs_high,3,"Saville Table 3, p. 14",44483,227,3197,3153,3088,-5395,high
+cost_optimistic,3,"Saville Table 3, p. 14",44483,181,2548,2513,2448,-6035,low
+cost_pessimistic,3,"Saville Table 3, p. 14",44483,227,3197,3153,3132,-3677,high
+news_5_plus,4,"Saville Table 4, p. 15",926,311,9848,,,,central
+news_under_5,4,"Saville Table 4, p. 15",32577,285,3820,,,,central
+older_people_wards,4,"Saville Table 4, p. 15",2617,427,11416,,,,central
+remove_50pc,4,"Saville Table 4, p. 15",22875,99,2701,,,,central
+rn_only,4,"Saville Table 4, p. 15",24717,139,3532,,,,rn_only
+agency_100pc_reduced_effect,5,"Saville Table 5, p. 15",16879,197,7320,7218,7075,-12460,central
+agency_125pc,5,"Saville Table 5, p. 15",44483,247,3472,3424,3369,-4043,central
+agency_125pc_reduced_effect,5,"Saville Table 5, p. 15",16879,247,9150,9022,8879,-10656,central
+agency_150pc,5,"Saville Table 5, p. 15",44483,296,4166,4108,4054,-3359,central
+agency_150pc_reduced_effect,5,"Saville Table 5, p. 15",16879,296,10980,10826,10684,-8851,central
+agency_200pc,5,"Saville Table 5, p. 15",44483,395,5555,5478,5423,-1989,central
+agency_200pc_reduced_effect,5,"Saville Table 5, p. 15",16879,395,14639,14435,14292,-5243,central

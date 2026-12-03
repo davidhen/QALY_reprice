@@ -14,3 +14,7 @@ qalys_over80,22605,QALYs,QALYs gained if those saved are high-risk (over 80),02,
 saving_share_sickness,0.014,proportion of staff cost,Sickness absence saving as a share of extra staff cost,02,"Table 3, p. 14"
 saving_share_readmission,0.020,proportion of staff cost,Readmission saving as a share of extra staff cost,02,"Table 3, p. 14"
 saving_share_los,2.67,proportion of staff cost,Length-of-stay saving as a share of extra staff cost,02,"Table 3, p. 14"
+cost_rn_hour_low,42.70,GBP 2021/22,"RN cost per hour, low estimate (band 5)",01,"Table 33, p. 98"
+cost_rn_hour_high,53.31,GBP 2021/22,"RN cost per hour, high estimate (band 6)",01,"Table 33, p. 98"
+cost_na_hour_low,28.72,GBP 2021/22,"NA cost per hour, low estimate (band 2 entry point)",01,"Table 33, p. 98"
+cost_na_hour_high,36.52,GBP 2021/22,"NA cost per hour, high estimate (band 4 maximum)",01,"Table 33, p. 98"

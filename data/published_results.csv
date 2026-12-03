@@ -1,0 +1,10 @@
+scenario,measure,value,source_file,location
+base,staff_cost_per_admission,197,02,"Table 3, p. 14"
+base,icer_staff_only,2778,02,"Table 3, p. 14"
+base,icer_net_sickness,2739,02,"Table 3, p. 14"
+base,icer_net_sickness_readmission,2685,02,"Table 3, p. 14"
+base,icer_net_sickness_readmission_los,-4728,02,"Table 3, p. 14"
+over80,icer_staff_only,5466,02,"Table 3, p. 14"
+over80,icer_net_sickness,5389,02,"Table 3, p. 14"
+over80,icer_net_sickness_readmission,5283,02,"Table 3, p. 14"
+over80,icer_net_sickness_readmission_los,-9304,02,"Table 3, p. 14"

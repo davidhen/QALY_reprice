@@ -19,6 +19,18 @@ Source documents are stored locally in `QALY docs/`, which is not tracked. File 
 | 06 | NHS England. National schedule of NHS costs 2021/22, v4. | https://www.england.nhs.uk/national-cost-collection/ | OGL v3.0 | HRG activity counts (possible weights) |
 | 19 | NHS England / NHS Improvement. 2021/22 National Tariff, Annex A workbook (updated 18 Nov 2021). | https://www.england.nhs.uk/publication/past-national-tariffs-documents-and-policies/ | OGL v3.0 | Long-stay (excess bed-day) payments, tab `1 APC & OPROC`, column K |
 | 20 | NHS England. 2026/27 NHS Payment Scheme, Annex A prices workbook, pay award update v2 (7 Sep 2026). | https://www.england.nhs.uk/publication/2026-27-nhs-payment-scheme/ | OGL v3.0 | Current long-stay payments, tab `1 APC & OPROC`, column I |
+| 23 | NHS England. 2023/25 NHS Payment Scheme (amended), Annex A prices workbook, 2024/25. | https://www.england.nhs.uk/publication/2023-25-nhs-payment-scheme | OGL v3.0 | Long-stay payments at the target price year, tab `1 APC & OPROC`, column I, from row 7 |
+
+## Price indices
+
+| # | Source | DOI / URL | Licence | Used for |
+|---|---|---|---|---|
+| 24 | Curtis L, Burns A (2015). *Unit Costs of Health and Social Care 2015.* PSSRU, University of Kent. | https://www.pssru.ac.uk/pub/uc/uc2015/full.pdf | not stated | HCHS pay and prices index, 2004/05–2014/15 (section 16.3, p. 242) |
+| 25 | HM Treasury (2026). GDP deflators at market prices, and money GDP: October 2026 (Budget). | https://www.gov.uk/government/statistics/gdp-deflators-at-market-prices-and-money-gdp-october-2026-budget | not checked | GDP deflator, financial years (2025-26 = 100), rows 56–77 for 2003-04 to 2024-25 |
+| 26 | Curtis L, Burns A (2016). *Unit Costs of Health and Social Care 2016.* PSSRU, University of Kent. | https://kar.kent.ac.uk/id/eprint/60243 | not stated | HCHS index, check of 2014/15 (293.1, unrevised) and 2015/16 (297.0) (section 16.3, p. 196) |
+| 27 | Curtis L (2014). *Unit Costs of Health and Social Care 2014.* PSSRU, University of Kent. | https://kar.kent.ac.uk/id/eprint/46138 | not stated | HCHS index, 2003/04 (224.8) (section 16.2, p. 263; scanned copy, no text layer) |
+
+The NHS cost inflation index is taken from file 04 (Table 12.1.1).
 
 ## NICE thresholds
 

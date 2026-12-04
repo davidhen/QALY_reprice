@@ -53,3 +53,8 @@ QALY docs/  source documents (not tracked; see SOURCES.md)
 ## Sources
 
 See [SOURCES.md](SOURCES.md). Source documents are not included in the repository. Each entry gives a DOI or URL from which it can be obtained.
+
+## Licence
+
+- **Code** (`R/`): MIT licence; see [LICENSE.md](LICENSE.md).
+- **Data and outputs** (`data/`, `output/`): [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Values taken from published sources remain subject to those sources' terms; see [SOURCES.md](SOURCES.md).

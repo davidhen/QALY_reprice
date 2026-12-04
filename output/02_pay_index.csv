@@ -1,5 +1,5 @@
-"route","staff","index"
-"A_unit_costs","RN",1.1003
-"A_unit_costs","nursing_assistant",1.1405
-"A_unit_costs","combined",1.1121
-"B_nhscii_pay","all",1.1536
+route,staff,index
+A_unit_costs,RN,1.1003
+A_unit_costs,nursing_assistant,1.1405
+A_unit_costs,combined,1.1121
+B_nhscii_pay,all,1.1536

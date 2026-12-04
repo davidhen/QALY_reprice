@@ -5,75 +5,76 @@
 # Check: HM Treasury GDP deflator.
 #
 # Treatment by comparator group:
-#   nhs_marginal_productivity: shown at the source price year; inflated values are
-#     an illustration only (a marginal cost per QALY is not a price).
+#   nhs_marginal_productivity, nice_service_delivery: uprated with the chained NHS index
+#     and reported alongside the published value and price year. Uprating a marginal
+#     cost per QALY assumes the real health gain per pound is unchanged since the estimate.
 #   consumption_value (Green Book): uprated with the GDP deflator.
 #   nice_threshold, public_health medians: not inflated (stated values; medians
 #     of ICERs with mixed price years).
 
+library(tidyverse)
+
 target <- "2024/25"
 
-hchs   <- read.csv("data/hchs_index.csv")
-nhscii <- read.csv("data/nhscii.csv")
-gdp    <- read.csv("data/gdp_deflator.csv")
-comp   <- read.csv("data/comparators.csv")
+hchs   <- read_csv("data/hchs_index.csv", show_col_types = FALSE)
+nhscii <- read_csv("data/nhscii.csv", show_col_types = FALSE) |> arrange(year)
+gdp    <- read_csv("data/gdp_deflator.csv", show_col_types = FALSE)
+comp   <- read_csv("data/comparators.csv", show_col_types = FALSE,
+                   col_types = cols(price_year = col_character()))
 
-# Chained NHS index, expressed as the factor to reach 2024/25 prices
-nhscii <- nhscii[order(nhscii$year), ]
+# Factor to reach 2024/25 prices from year y using the overall NHSCII:
+# product of growth for the years after y up to the target
 nhscii_factor_from <- function(y) {
-  # product of overall NHSCII growth for the years after y up to the target
-  later <- nhscii$year > y & nhscii$year <= target
-  prod(1 + nhscii$nhscii_overall_pct[later] / 100)
+  nhscii |>
+    filter(year > y, year <= target) |>
+    summarise(f = prod(1 + nhscii_overall_pct / 100)) |>
+    pull(f)
 }
-splice_year <- "2014/15"
-splice_level <- hchs$hchs_pay_prices_index[hchs$year == splice_year]
 
+splice_year  <- "2014/15"
+splice_level <- hchs |> filter(year == splice_year) |> pull(hchs_pay_prices_index)
+
+# Chained NHS factor: HCHS up to the splice year, NHSCII after it
 chain_factor <- function(y) {
+  if (is.na(y)) return(NA_real_)
   if (y %in% hchs$year) {
     splice_level / hchs$hchs_pay_prices_index[hchs$year == y] * nhscii_factor_from(splice_year)
   } else if (y %in% nhscii$year) {
     nhscii_factor_from(y)
   } else NA_real_
 }
+
 gdp_factor <- function(y) {
-  if (y %in% gdp$year) {
-    gdp$gdp_deflator_2025_26_100[gdp$year == target] /
-      gdp$gdp_deflator_2025_26_100[gdp$year == y]
-  } else NA_real_
+  if (is.na(y) || !(y %in% gdp$year)) return(NA_real_)
+  gdp$gdp_deflator_2025_26_100[gdp$year == target] /
+    gdp$gdp_deflator_2025_26_100[gdp$year == y]
 }
 
-years <- sort(unique(c(hchs$year, nhscii$year)))
-years <- years[years <= target]
-price_index <- data.frame(
-  year = years,
-  chained_nhs_factor = sapply(years, chain_factor),
-  gdp_factor = sapply(years, gdp_factor)
-)
-price_index$chained_nhs_factor <- round(price_index$chained_nhs_factor, 4)
-price_index$gdp_factor <- round(price_index$gdp_factor, 4)
-write.csv(price_index, "output/06_price_index.csv", row.names = FALSE)
+price_index <- tibble(year = sort(unique(c(hchs$year, nhscii$year)))) |>
+  filter(year <= target) |>
+  mutate(chained_nhs_factor = round(map_dbl(year, chain_factor), 4),
+         gdp_factor         = round(map_dbl(year, gdp_factor), 4))
+write_csv(price_index, "output/06_price_index.csv")
 
 # Apply to comparators
-comp$factor_nhs <- ifelse(comp$inflate & comp$group != "consumption_value",
-                          sapply(comp$price_year, function(y) if (is.na(y) || y == "") NA else chain_factor(y)),
-                          NA)
-comp$factor_gdp <- ifelse(comp$inflate,
-                          sapply(comp$price_year, function(y) if (is.na(y) || y == "") NA else gdp_factor(y)),
-                          NA)
+out <- comp |>
+  mutate(
+    factor_nhs = if_else(inflate & group != "consumption_value",
+                         map_dbl(price_year, chain_factor), NA_real_),
+    factor_gdp = if_else(inflate, map_dbl(price_year, gdp_factor), NA_real_),
+    value_2425_nhs = round(value * factor_nhs),
+    low_2425_nhs   = round(low   * factor_nhs),
+    high_2425_nhs  = round(high  * factor_nhs),
+    value_2425_gdp = round(value * factor_gdp),
+    low_2425_gdp   = round(low   * factor_gdp),
+    high_2425_gdp  = round(high  * factor_gdp)
+  ) |>
+  select(comparator, group, price_year, value, low, high,
+         value_2425_nhs, low_2425_nhs, high_2425_nhs,
+         value_2425_gdp, low_2425_gdp, high_2425_gdp,
+         source_file, location, note)
+write_csv(out, "output/06_comparators.csv")
 
-comp$value_2425_nhs <- round(comp$value * comp$factor_nhs)
-comp$low_2425_nhs   <- round(comp$low   * comp$factor_nhs)
-comp$high_2425_nhs  <- round(comp$high  * comp$factor_nhs)
-comp$value_2425_gdp <- round(comp$value * comp$factor_gdp)
-comp$low_2425_gdp   <- round(comp$low   * comp$factor_gdp)
-comp$high_2425_gdp  <- round(comp$high  * comp$factor_gdp)
-
-out <- comp[, c("comparator", "group", "price_year", "value", "low", "high",
-                "value_2425_nhs", "low_2425_nhs", "high_2425_nhs",
-                "value_2425_gdp", "low_2425_gdp", "high_2425_gdp",
-                "source_file", "location", "note")]
-write.csv(out, "output/06_comparators.csv", row.names = FALSE)
-
-print(price_index, row.names = FALSE)
+print(price_index, n = Inf)
 cat("\n")
-print(out[, c("comparator", "price_year", "value", "value_2425_nhs", "value_2425_gdp")], row.names = FALSE)
+print(select(out, comparator, price_year, value, value_2425_nhs, value_2425_gdp), n = Inf)

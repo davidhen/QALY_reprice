@@ -1,30 +1,30 @@
-"comparator","group","price_year","value","low","high","value_2425_nhs","low_2425_nhs","high_2425_nhs","value_2425_gdp","low_2425_gdp","high_2425_gdp","source_file","location","note"
-"nice_range_pre_2026","nice_threshold","",20000,20000,30000,NA,NA,NA,NA,NA,NA,7,"Introduction","Standard range before April 2026; a stated policy value"
-"nice_range_ta_2026","nice_threshold","",25000,25000,35000,NA,NA,NA,NA,NA,NA,7,"Introduction; Implementation","Technology appraisals from April 2026; a stated policy value"
-"claxton_2015","nhs_marginal_productivity","2008/09",12936,NA,NA,18391,NA,NA,19210,NA,NA,9,"Abstract, Results; Scientific summary","Central estimate; 2008 expenditure"
-"lomas_2019_2003","nhs_marginal_productivity","2003/04",6381,5048,8534,10775,8524,14410,10931,8648,14620,10,"Table 2, p. 999","Deterministic point; 5th-95th percentiles (probabilistic); current prices; year labelled 2003 in source"
-"lomas_2019_2004","nhs_marginal_productivity","2004/05",5389,4110,7517,8806,6716,12283,8962,6835,12500,10,"Table 2, p. 999","As above"
-"lomas_2019_2005","nhs_marginal_productivity","2005/06",7613,5611,11619,11996,8841,18308,12317,9078,18798,10,"Table 2, p. 999","As above"
-"lomas_2019_2006","nhs_marginal_productivity","2006/07",6844,5139,9878,10400,7809,15010,10754,8075,15522,10,"Table 2, p. 999","As above"
-"lomas_2019_2007","nhs_marginal_productivity","2007/08",9747,7689,13043,14396,11357,19264,15019,11848,20097,10,"Table 2, p. 999","As above"
-"lomas_2019_2008","nhs_marginal_productivity","2008/09",12960,8390,32881,18425,11928,46746,19246,12459,48829,10,"Table 2, p. 999","As above"
-"lomas_2019_2009","nhs_marginal_productivity","2009/10",9887,6802,17296,13972,9613,24443,14501,9976,25367,10,"Table 2, p. 999","As above"
-"lomas_2019_2010","nhs_marginal_productivity","2010/11",10225,7073,17153,14027,9703,23531,14753,10205,24750,10,"Table 2, p. 999","As above"
-"lomas_2019_2011","nhs_marginal_productivity","2011/12",8997,6520,13945,12089,8761,18738,12724,9221,19722,10,"Table 2, p. 999","As above"
-"lomas_2019_2012","nhs_marginal_productivity","2012/13",14410,11182,19861,19039,14774,26241,20045,15554,27627,10,"Table 2, p. 999","As above"
-"martin_2021_range","nhs_marginal_productivity","",NA,5800,9900,NA,NA,NA,NA,NA,NA,11,"Section 5.2","Range of annual point estimates 2003/04-2012/13 in current prices; per-year table not in the accepted manuscript"
-"martin_2020_nhs","nhs_marginal_productivity","2013/14",13500,NA,NA,17640,NA,NA,18417,NA,NA,13,"Abstract","NHS (CCG) expenditure; rounded in source"
-"martin_2020_public_health","nhs_marginal_productivity","2013/14",3800,NA,NA,4965,NA,NA,5184,NA,NA,13,"Abstract","Local authority public health grant; rounded in source"
-"martin_2023_all_nhs","nhs_marginal_productivity","2016/17",6098,4237,10919,7705,5354,13796,8004,5562,14332,12,"Table 4, p. 7; Section 3","Full specification; 95% CI"
-"martin_2023_all_nhs_alt","nhs_marginal_productivity","2016/17",8039,5543,14249,10157,7004,18004,10552,7276,18704,12,"Table 4, p. 7","Alternative specification; upper end of the reported range"
-"green_book_qaly_value","consumption_value","2020/21",70000,NA,NA,NA,NA,NA,82282,NA,NA,21,"Para 8.57","Willingness-to-pay value of a QALY; uprated with the GDP deflator"
-"owen_2012_median","public_health","",633,NA,NA,NA,NA,NA,NA,NA,NA,15,"p. 39, text","NICE public health guidance 2005-10; ICERs as reported in each guideline"
-"owen_2018_median","public_health","",7843,NA,NA,NA,NA,NA,NA,NA,NA,14,"Table 1","NICE public health guidance 2011-16; ICERs as reported in each guideline"
-"owen_fischer_2019_median","public_health","",1986,NA,NA,NA,NA,NA,NA,NA,NA,18,"Table 1","NICE public health guidance 2005-18; 380 ICERs"
-"owen_fischer_2019_median_declustered","public_health","",3629,NA,NA,NA,NA,NA,NA,NA,NA,18,"p. 153, text","As above; 221 ICERs after declustering"
-"ng94_ward_therapy_7_day","nice_service_delivery","2015/16",NA,NA,NA,NA,NA,NA,NA,NA,NA,28,"Table 33, p. 59; 41.6.1 p. 69","Extended physiotherapy/OT access on medical wards (therapist 59% / assistant 12% / ward nurse 29% of time): dominant (saves GBP 88k per 1000 patients); dominant in all sensitivity analyses. Recommended as 'Provide' (rec 1.2.8; file 31 p. 9). Price year not stated (PSSRU 2016 and Reference Costs 2013-14)"
-"ng94_amu_consultant_extended_hours","nice_service_delivery","2015/16",45519,25452,54131,58716,32831,69825,60949,34079,72480,28,"Table 31 p. 57; Table 34 p. 60","Range is cohort sensitivity analyses (dominated under conservative effects). Maps to 'consider' consultant assessment within 14 hours (rec 1.2.5; file 31 p. 8). Price year not stated"
-"ng94_daily_consultant_review","nice_service_delivery","2015/16",48229,19739,58232,62212,25462,75115,64577,26430,77971,28,"Table 32 p. 58; Table 34 p. 60; 41.6.1 p. 70","Range is cohort sensitivity analyses (dominated under conservative effects); simulation model GBP 106504. Recommended as 'consider' daily consultant review incl. weekends with local evaluation (rec 1.2.5; file 31 p. 8). Price year not stated"
-"ng236_physio_intensity_maintained","nice_service_delivery","2020/21",9676,NA,NA,11354,NA,NA,11374,NA,NA,30,"Table 16, p. 41","Physiotherapy 1-2 h vs 45-60 min a day; benefit maintained; probabilistic (deterministic GBP 10841); intervention costs only; dominant with post-rehab savings. Combined 3 h/day therapy recommended (NG236 rec 1.2.16) but has no ICER of its own. Costs in 2021 UK pounds (PSSRU 2021)"
-"ng236_physio_intensity_fading","nice_service_delivery","2020/21",48539,NA,NA,56957,NA,NA,57056,NA,NA,30,"Table 16, p. 41","As above; benefit fades; probabilistic (deterministic GBP 127266); dominant with post-rehab savings"
-"dhsc_15k","nhs_marginal_productivity","2016/17",15000,NA,NA,18953,NA,NA,19689,NA,NA,32,"Para 77 and footnote 13, p. 19; Annex paras 3-5, p. 36","DHSC cost per QALY at the margin used in impact assessments: Claxton et al. central estimate (stated as GBP 12981) expressed in 'GBP 2016' and rounded. Not independent of Claxton. Price year ambiguous (2016); 2016/17 used"
+comparator,group,price_year,value,low,high,value_2425_nhs,low_2425_nhs,high_2425_nhs,value_2425_gdp,low_2425_gdp,high_2425_gdp,source_file,location,note
+nice_range_pre_2026,nice_threshold,NA,20000,20000,30000,NA,NA,NA,NA,NA,NA,07,Introduction,Standard range before April 2026; a stated policy value
+nice_range_ta_2026,nice_threshold,NA,25000,25000,35000,NA,NA,NA,NA,NA,NA,07,Introduction; Implementation,Technology appraisals from April 2026; a stated policy value
+claxton_2015,nhs_marginal_productivity,2008/09,12936,NA,NA,18391,NA,NA,19210,NA,NA,09,"Abstract, Results; Scientific summary",Central estimate; 2008 expenditure
+lomas_2019_2003,nhs_marginal_productivity,2003/04,6381,5048,8534,10775,8524,14410,10931,8648,14620,10,"Table 2, p. 999",Deterministic point; 5th-95th percentiles (probabilistic); current prices; year labelled 2003 in source
+lomas_2019_2004,nhs_marginal_productivity,2004/05,5389,4110,7517,8806,6716,12283,8962,6835,12500,10,"Table 2, p. 999",As above
+lomas_2019_2005,nhs_marginal_productivity,2005/06,7613,5611,11619,11996,8841,18308,12317,9078,18798,10,"Table 2, p. 999",As above
+lomas_2019_2006,nhs_marginal_productivity,2006/07,6844,5139,9878,10400,7809,15010,10754,8075,15522,10,"Table 2, p. 999",As above
+lomas_2019_2007,nhs_marginal_productivity,2007/08,9747,7689,13043,14396,11357,19264,15019,11848,20097,10,"Table 2, p. 999",As above
+lomas_2019_2008,nhs_marginal_productivity,2008/09,12960,8390,32881,18425,11928,46746,19246,12459,48829,10,"Table 2, p. 999",As above
+lomas_2019_2009,nhs_marginal_productivity,2009/10,9887,6802,17296,13972,9613,24443,14501,9976,25367,10,"Table 2, p. 999",As above
+lomas_2019_2010,nhs_marginal_productivity,2010/11,10225,7073,17153,14027,9703,23531,14753,10205,24750,10,"Table 2, p. 999",As above
+lomas_2019_2011,nhs_marginal_productivity,2011/12,8997,6520,13945,12089,8761,18738,12724,9221,19722,10,"Table 2, p. 999",As above
+lomas_2019_2012,nhs_marginal_productivity,2012/13,14410,11182,19861,19039,14774,26241,20045,15554,27627,10,"Table 2, p. 999",As above
+martin_2021_range,nhs_marginal_productivity,NA,NA,5800,9900,NA,NA,NA,NA,NA,NA,11,Section 5.2,Range of annual point estimates 2003/04-2012/13 in current prices; per-year table not in the accepted manuscript
+martin_2020_nhs,nhs_marginal_productivity,2013/14,13500,NA,NA,17640,NA,NA,18417,NA,NA,13,Abstract,NHS (CCG) expenditure; rounded in source
+martin_2020_public_health,nhs_marginal_productivity,2013/14,3800,NA,NA,4965,NA,NA,5184,NA,NA,13,Abstract,Local authority public health grant; rounded in source
+martin_2023_all_nhs,nhs_marginal_productivity,2016/17,6098,4237,10919,7705,5354,13796,8004,5562,14332,12,"Table 4, p. 7; Section 3",Full specification; 95% CI
+martin_2023_all_nhs_alt,nhs_marginal_productivity,2016/17,8039,5543,14249,10157,7004,18004,10552,7276,18704,12,"Table 4, p. 7",Alternative specification; upper end of the reported range
+green_book_qaly_value,consumption_value,2020/21,70000,NA,NA,NA,NA,NA,82282,NA,NA,21,Para 8.57,Willingness-to-pay value of a QALY; uprated with the GDP deflator
+owen_2012_median,public_health,NA,633,NA,NA,NA,NA,NA,NA,NA,NA,15,"p. 39, text",NICE public health guidance 2005-10; ICERs as reported in each guideline
+owen_2018_median,public_health,NA,7843,NA,NA,NA,NA,NA,NA,NA,NA,14,Table 1,NICE public health guidance 2011-16; ICERs as reported in each guideline
+owen_fischer_2019_median,public_health,NA,1986,NA,NA,NA,NA,NA,NA,NA,NA,18,Table 1,NICE public health guidance 2005-18; 380 ICERs
+owen_fischer_2019_median_declustered,public_health,NA,3629,NA,NA,NA,NA,NA,NA,NA,NA,18,"p. 153, text",As above; 221 ICERs after declustering
+ng94_ward_therapy_7_day,nice_service_delivery,2015/16,NA,NA,NA,NA,NA,NA,NA,NA,NA,28,"Table 33, p. 59; 41.6.1 p. 69",Extended physiotherapy/OT access on medical wards (therapist 59% / assistant 12% / ward nurse 29% of time): dominant (saves GBP 88k per 1000 patients); dominant in all sensitivity analyses. Recommended as 'Provide' (rec 1.2.8; file 31 p. 9). Price year not stated (PSSRU 2016 and Reference Costs 2013-14)
+ng94_amu_consultant_extended_hours,nice_service_delivery,2015/16,45519,25452,54131,58716,32831,69825,60949,34079,72480,28,Table 31 p. 57; Table 34 p. 60,Range is cohort sensitivity analyses (dominated under conservative effects). Maps to 'consider' consultant assessment within 14 hours (rec 1.2.5; file 31 p. 8). Price year not stated
+ng94_daily_consultant_review,nice_service_delivery,2015/16,48229,19739,58232,62212,25462,75115,64577,26430,77971,28,Table 32 p. 58; Table 34 p. 60; 41.6.1 p. 70,Range is cohort sensitivity analyses (dominated under conservative effects); simulation model GBP 106504. Recommended as 'consider' daily consultant review incl. weekends with local evaluation (rec 1.2.5; file 31 p. 8). Price year not stated
+ng236_physio_intensity_maintained,nice_service_delivery,2020/21,9676,NA,NA,11354,NA,NA,11374,NA,NA,30,"Table 16, p. 41",Physiotherapy 1-2 h vs 45-60 min a day; benefit maintained; probabilistic (deterministic GBP 10841); intervention costs only; dominant with post-rehab savings. Combined 3 h/day therapy recommended (NG236 rec 1.2.16) but has no ICER of its own. Costs in 2021 UK pounds (PSSRU 2021)
+ng236_physio_intensity_fading,nice_service_delivery,2020/21,48539,NA,NA,56957,NA,NA,57056,NA,NA,30,"Table 16, p. 41",As above; benefit fades; probabilistic (deterministic GBP 127266); dominant with post-rehab savings
+dhsc_15k,nhs_marginal_productivity,2016/17,15000,NA,NA,18953,NA,NA,19689,NA,NA,32,"Para 77 and footnote 13, p. 19; Annex paras 3-5, p. 36",DHSC cost per QALY at the margin used in impact assessments: Claxton et al. central estimate (stated as GBP 12981) expressed in 'GBP 2016' and rounded. Not independent of Claxton. Price year ambiguous (2016); 2016/17 used

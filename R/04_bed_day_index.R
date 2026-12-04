@@ -5,36 +5,39 @@
 # with a positive rate in both years.
 # Main weights: elective + non-elective long-stay FCEs. Alternatives reported alongside.
 
-long_stay <- read.csv("data/long_stay_rates_hrg.csv")
-inputs    <- read.csv("data/inputs_original.csv")
-bed_day_2122 <- inputs$value[inputs$parameter == "cost_bed_day"]
+library(tidyverse)
 
-matched <- subset(long_stay,
-                  !grepl("^P", hrg) &
-                  !is.na(rate_2122) & rate_2122 > 0 &
-                  !is.na(rate_2425) & rate_2425 > 0)
-matched$activity_el_2122[is.na(matched$activity_el_2122)] <- 0
-matched$activity_nel_long_2122[is.na(matched$activity_nel_long_2122)] <- 0
+long_stay <- read_csv("data/long_stay_rates_hrg.csv", show_col_types = FALSE)
+inputs    <- read_csv("data/inputs_original.csv", show_col_types = FALSE)
+bed_day_2122 <- inputs |> filter(parameter == "cost_bed_day") |> pull(value)
 
-weightings <- list(
-  el_plus_nel_long = matched$activity_el_2122 + matched$activity_nel_long_2122,
-  nel_long_only    = matched$activity_nel_long_2122,
-  el_only          = matched$activity_el_2122
-)
+matched <- long_stay |>
+  filter(!str_detect(hrg, "^P"),
+         !is.na(rate_2122), rate_2122 > 0,
+         !is.na(rate_2425), rate_2425 > 0) |>
+  mutate(across(c(activity_el_2122, activity_nel_long_2122), ~ replace_na(.x, 0)),
+         el_plus_nel_long = activity_el_2122 + activity_nel_long_2122,
+         nel_long_only    = activity_nel_long_2122,
+         el_only          = activity_el_2122)
 
-bed_day_index <- do.call(rbind, lapply(names(weightings), function(nm) {
-  w <- weightings[[nm]]
-  m2122 <- sum(w * matched$rate_2122) / sum(w)
-  m2425 <- sum(w * matched$rate_2425) / sum(w)
-  data.frame(weighting = nm,
-             hrgs = sum(w > 0),
-             weighted_mean_2122 = round(m2122, 1),
-             weighted_mean_2425 = round(m2425, 1),
-             index = round(m2425 / m2122, 4))
-}))
-bed_day_index$main <- bed_day_index$weighting == "el_plus_nel_long"
+# One row per HRG and weighting, then a weighted mean of each year's rate
+bed_day_index <- matched |>
+  pivot_longer(c(el_plus_nel_long, nel_long_only, el_only),
+               names_to = "weighting", values_to = "w") |>
+  mutate(weighting = fct_inorder(weighting)) |>
+  group_by(weighting) |>
+  summarise(hrgs = sum(w > 0),
+            m2122 = sum(w * rate_2122) / sum(w),
+            m2425 = sum(w * rate_2425) / sum(w),
+            .groups = "drop") |>
+  transmute(weighting = as.character(weighting),
+            hrgs,
+            weighted_mean_2122 = round(m2122, 1),
+            weighted_mean_2425 = round(m2425, 1),
+            index = round(m2425 / m2122, 4),
+            main = weighting == "el_plus_nel_long")
 
-main_index <- bed_day_index$index[bed_day_index$main]
+main_index <- bed_day_index |> filter(main) |> pull(index)
 cat("HRGs matched (adult, positive rate in both years):", nrow(matched), "\n\n")
 print(bed_day_index)
 cat("\nGriffiths bed-day cost 2021/22:", bed_day_2122,
@@ -44,4 +47,4 @@ ratio <- matched$rate_2425 / matched$rate_2122
 cat("Per-HRG ratio, 10th to 90th percentile:",
     paste(round(quantile(ratio, c(0.1, 0.9)), 3), collapse = " to "), "\n")
 
-write.csv(bed_day_index, "output/04_bed_day_index.csv", row.names = FALSE)
+write_csv(bed_day_index, "output/04_bed_day_index.csv")

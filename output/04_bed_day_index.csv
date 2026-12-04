@@ -1,4 +1,4 @@
-"weighting","hrgs","weighted_mean_2122","weighted_mean_2425","index","main"
-"el_plus_nel_long",1986,265.9,307,1.1549,TRUE
-"nel_long_only",1816,262.6,303.2,1.1546,FALSE
-"el_only",1931,278.8,322.4,1.1563,FALSE
+weighting,hrgs,weighted_mean_2122,weighted_mean_2425,index,main
+el_plus_nel_long,1986,265.9,307,1.1549,TRUE
+nel_long_only,1816,262.6,303.2,1.1546,FALSE
+el_only,1931,278.8,322.4,1.1563,FALSE

@@ -12,3 +12,4 @@ QALY docs/
 .Rproj.user
 .httr-oauth
 .quarto
+output_reference/

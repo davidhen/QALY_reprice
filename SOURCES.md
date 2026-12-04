@@ -15,10 +15,10 @@ Source documents are stored locally in `QALY docs/`, which is not tracked. File 
 |---|---|---|---|---|
 | 03 | Jones KC, et al. (2023). *Unit Costs of Health and Social Care 2022* (amended 13 July 2023). PSSRU, University of Kent / University of York. | https://doi.org/10.22024/UniKent/01.02.100519 | not stated | Original hourly staff costs, 2021/22 prices (Table 11.2.2) |
 | 04 | Jones KC, et al. (2026). *The Unit Costs of Health and Social Care 2025* (1 June 2026). University of Kent. | https://doi.org/10.22024/UniKent/01.02.115569 | not stated | Current hourly staff costs, 2024/25 prices (Table 11.2.2); NHS cost inflation index (Table 12.1.1) |
-| 05 | NHS England. National Cost Collection: Admitted Patient Care 2024/25. | https://www.england.nhs.uk/national-cost-collection/ | OGL v3.0 | HRG activity counts (possible weights) |
+| 05 | NHS England. National Cost Collection: Admitted Patient Care 2024/25. | https://www.england.nhs.uk/national-cost-collection/ | OGL v3.0 | Not used in the final analysis (activity weights are 2021/22, from file 06) |
 | 06 | NHS England. National schedule of NHS costs 2021/22, v4. | https://www.england.nhs.uk/national-cost-collection/ | OGL v3.0 | 2021/22 HRG activity weights for long-stay payments, tab `Total HRGs`, columns F (elective) and I (non-elective long stay), from row 7 |
 | 19 | NHS England / NHS Improvement. 2021/22 National Tariff, Annex A workbook (updated 18 Nov 2021). | https://www.england.nhs.uk/publication/past-national-tariffs-documents-and-policies/ | OGL v3.0 | Long-stay (excess bed-day) payments, tab `1 APC & OPROC`, column K |
-| 20 | NHS England. 2026/27 NHS Payment Scheme, Annex A prices workbook, pay award update v2 (7 Sep 2026). | https://www.england.nhs.uk/publication/2026-27-nhs-payment-scheme/ | OGL v3.0 | Current long-stay payments, tab `1 APC & OPROC`, column I |
+| 20 | NHS England. 2026/27 NHS Payment Scheme, Annex A prices workbook, pay award update v2 (7 Sep 2026). | https://www.england.nhs.uk/publication/2026-27-nhs-payment-scheme/ | OGL v3.0 | Not used in the final analysis (target price year is 2024/25, file 23) |
 | 23 | NHS England. 2023/25 NHS Payment Scheme (amended), Annex A prices workbook, 2024/25. | https://www.england.nhs.uk/publication/2023-25-nhs-payment-scheme | OGL v3.0 | Long-stay payments at the target price year, tab `1 APC & OPROC`, column I, from row 7 |
 
 ## Price indices
